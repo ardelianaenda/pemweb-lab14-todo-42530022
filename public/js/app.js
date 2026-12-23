@@ -210,13 +210,33 @@ const renderTasks = (tasks) => {
 
     // Tenggat waktu
     if (task.due_date) {
-      const duePill = document.createElement('span');
+  const duePill = document.createElement('span');
 
-      duePill.className = 'pill';
-      duePill.textContent = `Tenggat: ${task.due_date}`;
+  duePill.className = 'pill';
+  duePill.textContent = `Tenggat: ${task.due_date}`;
 
-      meta.appendChild(duePill);
-    }
+  meta.appendChild(duePill);
+
+  // Lab Challenge 1: Overdue Highlight
+  const now = new Date();
+
+  const today = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, '0'),
+    String(now.getDate()).padStart(2, '0')
+  ].join('-');
+
+  if (!isDone && task.due_date < today) {
+    li.classList.add('overdue');
+
+    const overduePill = document.createElement('span');
+
+    overduePill.className = 'pill pill-overdue';
+    overduePill.textContent = 'Terlambat';
+
+    meta.appendChild(overduePill);
+  }
+}
 
     info.append(titleEl, meta);
     left.append(checkbox, info);
